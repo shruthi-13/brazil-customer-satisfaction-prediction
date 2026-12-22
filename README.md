@@ -1,76 +1,159 @@
-# Customer Satisfaction Prediction — Brazil E-Commerce
+# Customer Satisfaction Prediction — Brazilian E-Commerce Survey | KNIME Analytics
 
-**Tools:** KNIME Analytics · Decision Tree · Random Forest · Gradient Boosting  
-**Domain:** E-Commerce Analytics · Customer Experience  
-**Date:** August – October 2024
+## Project Overview
 
----
+This project explores customer satisfaction patterns in a Brazilian e-commerce survey dataset and applies machine learning classification models to predict whether customers are satisfied or unsatisfied.
+
+Using KNIME Analytics, I performed data exploration, preprocessing, correlation analysis, and model evaluation to understand customer preferences and compare different classification approaches.
+
+**Project Focus:** Customer Experience Analytics | Exploratory Data Analysis | Predictive Analytics
 
 ## Business Problem
 
-A Brazilian e-commerce platform was experiencing customer dissatisfaction but had no systematic way to identify which operational factors were driving negative reviews. The goal: build a predictive model to flag orders likely to receive poor ratings — and surface the root causes driving dissatisfaction.
+Understanding customer satisfaction helps e-commerce businesses identify areas that influence the customer experience and make better decisions around service improvement.
 
----
+The objective of this project was to:
 
-## Dataset
+- Explore customer demographics, preferences, and technology awareness.
+- Examine relationships between customer experience variables and satisfaction.
+- Build classification models to predict customer satisfaction.
+- Compare model performance using evaluation metrics.
 
-- Customer order data including delivery timing, shipping costs, product categories, and seller location
-- Review scores (1–5 stars) as the target variable
-- Binary classification: negative review (1–3 stars) vs positive (4–5 stars)
+## Dataset Overview
 
----
+- **Dataset:** Brazilian e-commerce customer survey dataset
+- **Records Analyzed:** 703 respondents
+- **Target Variable:** `online_satisfaction_s`
+- **Classification Task:** Binary classification — Satisfied / Unsatisfied
 
-## What I Built
+The dataset includes information related to:
 
-### Machine Learning Pipeline in KNIME
-- Built and evaluated multiple classification models:
-  - Decision Tree
-  - Random Forest
-  - Gradient Boosting
-- Selected best model based on **F1-score** (optimizing for recall of negative reviews)
-- Achieved **F1-score of 0.85** on the test set
+- Customer demographics, including age, gender, education, and income.
+- Geographic distribution across Brazilian regions.
+- Online shopping activity and purchasing frequency.
+- Technology awareness and customer experience indicators.
+- Satisfaction-related variables.
 
-### Root Cause Analysis
-- Analyzed feature importance across models
-- Identified the strongest drivers of customer dissatisfaction
-- Translated findings into operational recommendations for the business
+## Tools & Technologies
 
----
+- KNIME Analytics Platform
+- Excel
+- Decision Tree
+- Random Forest
+- Gradient Boosted Trees
+- Data preprocessing and classification workflows
 
-## Results
+## Project Workflow
 
-| Metric | Value |
-|---|---|
-| Best F1-Score | **0.85** |
-| Models Evaluated | Decision Tree, Random Forest, Gradient Boosting |
-| Platform | KNIME Analytics |
-| Target | Negative review prediction (binary) |
+### 1. Data Exploration
 
----
+Explored the survey dataset to understand customer characteristics and identify patterns across demographic and behavioral variables.
+
+Key areas examined:
+
+- Gender and age distribution.
+- Education and income levels.
+- Customer distribution across Brazilian regions.
+- Online shopping frequency.
+- Technology awareness and satisfaction-related indicators.
+
+### 2. Data Preparation
+
+Prepared the dataset for analysis and model development using KNIME workflows.
+
+Key activities included:
+
+- Inspecting the dataset for missing values and duplicate records.
+- Reviewing and selecting relevant columns.
+- Filtering the data for Brazilian respondents.
+- Defining the satisfaction variable for binary classification.
+- Using stratified partitioning to preserve class distribution across training and testing data.
+
+The report recorded no missing values or duplicate records in the analyzed dataset.
+
+### 3. Correlation Analysis
+
+Examined relationships among customer experience and satisfaction-related variables.
+
+Key observations:
+
+- Ease of use, trust, online satisfaction, and loyalty showed relationships with one another.
+- Technology awareness variables displayed some clustering patterns.
+- Demographic variables generally showed weaker linear correlations.
+
+These findings indicate associations within the dataset and should not be interpreted as evidence of causation.
+
+### 4. Predictive Modeling
+
+Developed and compared three classification approaches in KNIME:
+
+- Decision Tree
+- Random Forest
+- Gradient Boosted Trees
+
+For Decision Tree and Random Forest, different splitting criteria and training/testing proportions were explored.
+
+### 5. Model Evaluation
+
+Evaluated model performance using:
+
+- Precision
+- Sensitivity (Recall)
+- Specificity
+- F1-score
+
+The following table compares the reported class-specific F1-scores for the 70:30 partition configurations.
+
+| Model | Unsatisfied F1-score | Satisfied F1-score |
+|---|---:|---:|
+| Decision Tree — Gain Ratio | 0.466 | 0.816 |
+| Random Forest — Gain Ratio | 0.552 | 0.852 |
+| Gradient Boosted Trees | 0.532 | 0.805 |
+
+**Note:** These are class-specific F1-scores, not overall model F1-scores. The figures are taken from the project report and have not been independently reproduced.
 
 ## Key Findings
 
-| Driver | Impact |
-|---|---|
-| **Delivery Delays** | #1 driver of poor ratings — late deliveries strongly predict 1–2 star reviews |
-| **Shipping Costs** | #2 driver — high shipping cost relative to product price triggers dissatisfaction |
-| **Product Category** | Certain categories (electronics, furniture) show disproportionately high complaint rates |
-| **Seller Location** | Orders from distant sellers correlate with longer delivery times and lower scores |
+- The survey included 703 respondents, with a larger representation of female respondents.
+- The largest age group was 18–25.
+- Most respondents reported shopping online once a month or twice a month.
+- The Southeast region had the highest respondent representation.
+- Ease of use and trust showed associations with satisfaction-related variables.
+- Random Forest achieved the strongest reported class-specific F1-scores among the three models in the 70:30 comparison.
 
----
+## Business Relevance
 
-## Business Recommendations
+The analysis demonstrates how customer survey data can support e-commerce customer experience assessment.
 
-1. **Prioritize on-time delivery SLAs** — even 1-day delays significantly increase negative review probability
-2. **Offer free or capped shipping** on high-risk categories to reduce cost-driven dissatisfaction
-3. **Flag high-risk orders proactively** using the model — trigger customer support outreach before reviews are submitted
-4. **Review seller performance by region** — distant sellers with poor delivery records should face stricter onboarding criteria
+Potential business applications include:
 
----
+- Identifying customer segments that may need additional support.
+- Understanding the relationship between trust, ease of use, and satisfaction.
+- Supporting customer experience monitoring.
+- Exploring predictive approaches to identify potentially unsatisfied customers.
+
+The model results should be treated as exploratory findings rather than a production-ready prediction system.
 
 ## Skills Demonstrated
 
-- End-to-end ML pipeline in KNIME (data prep → modeling → evaluation)
-- Multi-model comparison and F1-score optimization
-- Business root cause analysis from feature importance
-- Translating model outputs into operational e-commerce strategy
+- Data Cleaning and Preparation
+- Exploratory Data Analysis
+- Customer Satisfaction Analysis
+- Correlation Analysis
+- KNIME Analytics
+- Decision Tree Classification
+- Random Forest Classification
+- Gradient Boosting
+- Model Evaluation
+- Business Interpretation of Data
+
+## Project Files
+
+- `report/Customer_Satisfaction_Prediction_Report.pdf` — Detailed project report
+- `screenshots/` — Project workflow and analysis screenshots
+
+## Conclusion
+
+This project provided practical experience in analyzing customer survey data and applying machine learning techniques to a customer satisfaction problem.
+
+By combining exploratory analysis with classification model comparison, I developed a better understanding of how data analytics can help businesses examine customer experience patterns and support data-informed decisions.
